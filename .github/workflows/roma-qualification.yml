@@ -1,66 +1,17 @@
-name: Roma release qualification
+name: Roma CI
 on:
-  pull_request:
-    paths:
-      - .github/workflows/roma-qualification.yml
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      version:
-        description: Exact published Roma release tag
-        required: true
-        type: string
-      source:
-        description: Full Roma source commit for the release
-        required: true
-        type: string
-      sha256:
-        description: Reviewed Linux AMD64 archive SHA-256
-        required: true
-        type: string
+concurrency:
+  group: roma-ci-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
-  release-access:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    steps:
-      - name: Mint a Roma release-read token
-        id: roma_read
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.FASTVERK_APP_ID }}
-          private-key: ${{ secrets.FASTVERK_APP_PRIVATE_KEY }}
-          owner: tomato-bazel
-          repositories: roma
-          permission-contents: read
-      - name: Verify access to the published prerelease
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.roma_read.outputs.token }}
-        run: |
-          set -euo pipefail
-          tag=$(gh api repos/tomato-bazel/roma/releases/tags/v0.1.0-alpha.3 --jq '.tag_name')
-          test "$tag" = v0.1.0-alpha.3
-      - name: Verify the installed prerelease starts on Linux AMD64
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.roma_read.outputs.token }}
-        run: |
-          set -euo pipefail
-          test "$(uname -s)/$(uname -m)" = Linux/x86_64
-          scratch=$(mktemp -d "$RUNNER_TEMP/roma-prerelease.XXXXXX")
-          trap 'rm -rf "$scratch"' EXIT
-          gh release download v0.1.0-alpha.3 --repo tomato-bazel/roma \
-            --pattern roma-linux-amd64 --dir "$scratch"
-          unset GH_TOKEN
-          sum=$(sha256sum "$scratch/roma-linux-amd64")
-          test "${sum%% *}" = 717447c0b47b81f6d5b98e02a00b8e60518a9d62613f23dba31456865114e5c1
-          install -m 0755 "$scratch/roma-linux-amd64" "$scratch/roma"
-          test "$("$scratch/roma" --version)" = 'roma 0.1.0-alpha.3'
-
   qualify:
-    if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    runs-on: ${{ vars.ROMA_QUALIFICATION_RUNNER || 'ubuntu-latest' }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: boston-linux-x64-rules-tla
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -101,9 +52,9 @@ jobs:
           HOME: ${{ steps.environment.outputs.home }}
           PATH: ${{ steps.environment.outputs.path }}
         with:
-          version: ${{ inputs.version }}
-          source: ${{ inputs.source }}
-          sha256: ${{ inputs.sha256 }}
+          version: v0.1.0-alpha.4
+          source: 2762ac4ccdffc9b9662a9b34afc92912874e0025
+          sha256: 34f5303bb65e19a06579f9d29842d399a93a7c680e5688c71bf6c1ccec5dfbc1
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
       - name: Qualify native builds, tests, and invariant failures
@@ -136,6 +87,12 @@ jobs:
 
           "$ROMA" build --fetched "$MODULE_SOURCES" //...
           "$ROMA" test --fetched "$MODULE_SOURCES" //...
+
+          cp -a roma-out/bin/examples "$scratch/cold-examples"
+          "$ROMA" build --fetched "$MODULE_SOURCES" //...
+          "$ROMA" test --fetched "$MODULE_SOURCES" //...
+          diff -qr "$scratch/cold-examples" roma-out/bin/examples
+
           qualify "$scratch/clean"
 
           log="$scratch/invariant-probe.log"
