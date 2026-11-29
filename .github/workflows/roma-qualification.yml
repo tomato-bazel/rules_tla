@@ -11,7 +11,7 @@ permissions:
 jobs:
   qualify:
     if: github.ref == 'refs/heads/main'
-    runs-on: boston-linux-x64-rules-tla
+    runs-on: boston-linux-x64-roma-ci
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
