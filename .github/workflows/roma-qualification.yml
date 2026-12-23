@@ -20,8 +20,8 @@ jobs:
         id: roma_read
         uses: actions/create-github-app-token@v2
         with:
-          app-id: ${{ secrets.FASTVERK_APP_ID }}
-          private-key: ${{ secrets.FASTVERK_APP_PRIVATE_KEY }}
+          app-id: ${{ secrets.TBZL_CI_APP_ID }}
+          private-key: ${{ secrets.TBZL_CI_APP_PRIVATE_KEY }}
           owner: tomato-bazel
           repositories: roma
           permission-contents: read
