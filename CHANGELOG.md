@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- **The module is now called `tbzl_rules_tla`.** The prefix says who maintains it, so it can be
+  published in the Bazel Central Registry. To keep your labels as they are, give the
+  dependency its old name:
+  `bazel_dep(name = "tbzl_rules_tla", version = "0.3.0", repo_name = "rules_tla")`.
+  Don't mix both names in one build: Bazel would load the rules twice.
+- **New: `e2e/smoke`**, a project that uses the rules with no registry but the Bazel
+  Central Registry. CI runs it on Bazel 8 and 9.
+- `compatibility_level` is gone from `MODULE.bazel`. Bazel 8.6 and 9.1 ignore it.
+
 ## 0.2.0
 
 - **FIX: `deps` never worked.** `tla_check` passed the spec to TLC as

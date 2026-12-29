@@ -1,4 +1,4 @@
-load("@rules_tla//tla:defs.bzl", "tla_library")
+load("@tbzl_rules_tla//tla:defs.bzl", "tla_library")
 
 package(default_visibility = ["//visibility:public"])
 

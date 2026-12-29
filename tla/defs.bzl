@@ -1,6 +1,6 @@
 """Public API for rules_tla.
 
-    load("@rules_tla//tla:defs.bzl", "tla_library", "tla_check")
+    load("@tbzl_rules_tla//tla:defs.bzl", "tla_library", "tla_check")
 """
 
 load("//tla/private:tla_check.bzl", _tla_check = "tla_check")
