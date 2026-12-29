@@ -1,9 +1,10 @@
 name: ci
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   pull_request:
-    branches: [main]
 
 # Cancel in-flight runs for the same ref. Without this a merge burst stacks
 # runs and exhausts the fleet.
@@ -11,7 +12,15 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
+    with:
+      targets: //docs/...
+
   # Both platforms, deliberately. Development is darwin-arm64 and CI is ubuntu,
   # and the two disagree about things this ruleset depends on: which JDK the
   # java runtime toolchain resolves, whether `timeout(1)` exists (it does not on
@@ -68,14 +77,12 @@ jobs:
           echo "note: this step is only meaningful if TLC actually started;"
           echo "grep the job log for 'TLC2 Version' and expect one per check."
 
-  buildifier:
-    name: buildifier lint
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules, test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: install buildifier
-        run: |
-          curl -fsSL -o /usr/local/bin/buildifier \
-            https://github.com/bazelbuild/buildtools/releases/download/v7.3.1/buildifier-linux-amd64
-          chmod +x /usr/local/bin/buildifier
-      - run: buildifier --mode=check --lint=warn -r .
+      - uses: tomato-bazel/setup-tbzl/gate@v1
+        with:
+          needs: ${{ toJSON(needs) }}
