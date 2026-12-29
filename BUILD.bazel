@@ -1,1 +1,3 @@
 exports_files(["LICENSE"])
+
+exports_files(["README.md"])

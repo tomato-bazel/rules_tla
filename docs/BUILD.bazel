@@ -1,0 +1,7 @@
+load("@rules_readme//readme:module.bzl", "module_readme")
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    template = "README.md.tmpl",
+)

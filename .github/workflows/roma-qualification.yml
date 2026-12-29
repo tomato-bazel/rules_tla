@@ -57,6 +57,9 @@ jobs:
           sha256: b6d0d46f04c8c75f6943799eaaa7666ea075e3424880a980a560baf5828f066a
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
+          registries: |
+            https://registry.tbzl.dev
+            https://bcr.bazel.build
       - name: Qualify native builds, tests, and invariant failures
         shell: bash
         env:
