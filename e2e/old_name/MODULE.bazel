@@ -1,0 +1,15 @@
+# A project that still calls the rules rules_tla, next to code that already uses
+# tbzl_rules_tla. Both have to be the same rules (compat/rules_tla).
+module(name = "old_name")
+
+bazel_dep(name = "rules_tla", version = "")
+local_path_override(
+    module_name = "rules_tla",
+    path = "../../compat/rules_tla",
+)
+
+bazel_dep(name = "tbzl_rules_tla", version = "")
+local_path_override(
+    module_name = "tbzl_rules_tla",
+    path = "../..",
+)

@@ -1,0 +1,26 @@
+load("@rules_tla//tla:defs.bzl", old_tla_check = "tla_check", old_tla_library = "tla_library")
+load("@tbzl_rules_tla//tla:defs.bzl", "tla_check", "tla_library")
+
+tla_library(
+    name = "new",
+    srcs = ["Bounded.tla"],
+)
+
+old_tla_library(
+    name = "old",
+    srcs = ["Bounded.tla"],
+)
+
+old_tla_check(
+    name = "old_uses_new_check",
+    config = "Sensor.cfg",
+    module = "Sensor.tla",
+    deps = [":new"],
+)
+
+tla_check(
+    name = "new_uses_old_check",
+    config = "Sensor.cfg",
+    module = "Sensor.tla",
+    deps = [":old"],
+)

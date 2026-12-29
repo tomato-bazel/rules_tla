@@ -14,7 +14,8 @@ on the JDK that Bazel's built-in java runtime toolchain resolves.
 <!-- FRAGMENTS:install -->
 
 Before 0.3.0 this module was called `rules_tla`. To keep `@rules_tla` in your labels, add
-`repo_name = "rules_tla"` to the `bazel_dep`.
+`repo_name = "rules_tla"` to the `bazel_dep`. In registry.tbzl.dev, `rules_tla` 0.3.0
+forwards to this module, so both names work in one build ([compat](compat/rules_tla)).
 
 `BUILD.bazel`:
 
