@@ -25,11 +25,11 @@ jobs:
           owner: tomato-bazel
           repositories: roma
           permission-contents: read
-      - name: Install OpenJDK 21 for TLC
+      - name: Install OpenJDK 25 for TLC
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Prepare the native qualification environment
         id: environment
         shell: bash
