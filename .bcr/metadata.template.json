@@ -1,0 +1,11 @@
+{
+  "homepage": "https://github.com/tomato-bazel/rules_tla",
+  "maintainers": [
+    {
+      "github": "mattmarshall"
+    }
+  ],
+  "repository": ["github:tomato-bazel/rules_tla"],
+  "versions": [],
+  "yanked_versions": {}
+}

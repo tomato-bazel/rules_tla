@@ -77,10 +77,33 @@ jobs:
           echo "note: this step is only meaningful if TLC actually started;"
           echo "grep the job log for 'TLC2 Version' and expect one per check."
 
+  # What the Bazel Central Registry runs before it accepts a version (.bcr/presubmit.yml):
+  # a project of its own, with no other registry, on both Bazel versions we support.
+  bcr:
+    name: as a BCR user (Bazel ${{ matrix.bazel }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        bazel: [8.x, 9.x]
+    env:
+      USE_BAZEL_VERSION: ${{ matrix.bazel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bazel-contrib/setup-bazel@0.10.0
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ github.workflow }}-bcr-${{ matrix.os }}-${{ matrix.bazel }}
+          repository-cache: true
+      - run: bazel test //... --test_output=errors
+        working-directory: e2e/smoke
+
   gate:
     name: rules gate
     if: always()
-    needs: [rules, test]
+    needs: [rules, bcr, test]
     runs-on: ubuntu-latest
     steps:
       - uses: tomato-bazel/setup-tbzl/gate@v1

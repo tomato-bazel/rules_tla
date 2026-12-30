@@ -1,0 +1,19 @@
+load("@rules_tla//tla:defs.bzl", "tla_check", "tla_library")
+
+tla_check(
+    name = "counter_check",
+    config = "Counter.cfg",
+    module = "Counter.tla",
+)
+
+tla_library(
+    name = "bounded",
+    srcs = ["Bounded.tla"],
+)
+
+tla_check(
+    name = "sensor_check",
+    config = "Sensor.cfg",
+    module = "Sensor.tla",
+    deps = [":bounded"],
+)

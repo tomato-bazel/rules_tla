@@ -1,0 +1,9 @@
+# A small project that uses rules_tla the way anyone outside would: no other registry than
+# the Bazel Central Registry, whose presubmit runs these tests (.bcr/presubmit.yml).
+module(name = "smoke")
+
+bazel_dep(name = "rules_tla", version = "")
+local_path_override(
+    module_name = "rules_tla",
+    path = "../..",
+)
