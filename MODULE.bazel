@@ -2,8 +2,9 @@
 # `version = "0.1.1"` while this file still said 0.1.0. Bump both, or a consumer
 # resolves a version that does not exist in the repo it was cut from.
 module(
-    name = "tbzl_rules_tla",
-    version = "0.3.0",
+    name = "rules_tla",
+    version = "0.2.0",
+    compatibility_level = 1,
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")

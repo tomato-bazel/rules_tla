@@ -1,4 +1,4 @@
-load("@tbzl_rules_tla//tla:defs.bzl", "tla_check", "tla_library")
+load("@rules_tla//tla:defs.bzl", "tla_check", "tla_library")
 
 tla_check(
     name = "counter_check",

@@ -22,17 +22,13 @@ common --registry=https://bcr.bazel.build/
 Then in `MODULE.bazel`:
 
 ```starlark
-bazel_dep(name = "tbzl_rules_tla", version = "0.3.0")
+bazel_dep(name = "rules_tla", version = "0.2.0")
 ```
-
-Before 0.3.0 this module was called `rules_tla`. To keep `@rules_tla` in your labels, add
-`repo_name = "rules_tla"` to the `bazel_dep`. In registry.tbzl.dev, `rules_tla` 0.3.0
-forwards to this module, so both names work in one build ([compat](compat/rules_tla)).
 
 `BUILD.bazel`:
 
 ```starlark
-load("@tbzl_rules_tla//tla:defs.bzl", "tla_library", "tla_check")
+load("@rules_tla//tla:defs.bzl", "tla_library", "tla_check")
 
 # Optional: group modules that other specs EXTEND.
 tla_library(

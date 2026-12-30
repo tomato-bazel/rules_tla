@@ -1,4 +1,4 @@
-load("@tbzl_rules_tla//tla:defs.bzl", "tla_check")
+load("@rules_tla//tla:defs.bzl", "tla_check")
 
 # THE FAILURE PATH, ASSERTED RATHER THAN ASSUMED.
 #
